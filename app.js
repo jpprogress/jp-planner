@@ -1087,7 +1087,7 @@ async function saveFile() {
 
 /* ============================ Google Drive ============================ */
 // Admin: put the company's OAuth Client ID / API key here so the team needs no setup.
-const GD_DEFAULT = { client: '', key: 'AIzaSyDrqXGDlE82V_5QCk9tOh9xbe9YGmxNDDA' };
+const GD_DEFAULT = { client: '243774815714-i0sgro57e313vjstg9jpmge9fflihnng.apps.googleusercontent.com', key: 'AIzaSyDrqXGDlE82V_5QCk9tOh9xbe9YGmxNDDA' };
 const GD_STORE = 'jpplanner.gdrive.v1';
 const GD_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 let gdToken = null, gdTokenExp = 0;

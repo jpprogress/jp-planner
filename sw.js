@@ -1,4 +1,4 @@
-const CACHE = 'jpplanner-v4';
+const CACHE = 'jpplanner-v5';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './lib/xlsx.full.min.js', './lib/cpm.wasm',
   './icons/icon.svg', './privacy.html', './icons/icon-192.png', './icons/icon-512.png',
   './fonts/sarabun-400-thai.woff2', './fonts/sarabun-400-latin.woff2', './fonts/sarabun-700-thai.woff2', './fonts/sarabun-700-latin.woff2'];

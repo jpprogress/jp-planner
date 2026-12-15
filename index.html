@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP Planner · Gantt + CPM</title>
+<meta name="claude:search" content="Project scheduling app for automation and control-system installation work: an editable Gantt chart with critical path (CPM), S-curve and manpower master schedule, and payment certificate (IPC) calculator. Similar to MS Project or Primavera, running entirely in the browser.">
+<meta name="description" content="โปรแกรมวางแผนงานติดตั้งระบบอัตโนมัติและระบบคอนโทรล Gantt Chart + Critical Path (CPM) ทำงานในเครื่อง 100%">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="icons/icon.svg" alt=""><span>JP Planner</span></div>
+  <input id="projName" class="projname" spellcheck="false">
+  <nav class="tabs">
+    <button data-tab="gantt" class="active" data-i18n="tabGantt"></button>
+    <button data-tab="master" data-i18n="tabMaster"></button>
+    <button data-tab="finance" data-i18n="tabFinance"></button>
+    <button data-tab="settings" data-i18n="tabSettings"></button>
+  </nav>
+  <div class="tb-right">
+    <div class="menu">
+      <button class="btn" data-i18n="mFile"></button>
+      <div class="menu-pop">
+        <button data-act="new" data-i18n="aNew"></button>
+        <button data-act="sample" data-i18n="aSample"></button>
+        <button data-act="open" data-i18n="aOpen"></button>
+        <button data-act="save" data-i18n="aSave"></button>
+        <hr>
+        <button data-act="import" data-i18n="aImport"></button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="btn" data-i18n="mExport"></button>
+      <div class="menu-pop">
+        <button data-act="pdf" data-i18n="aPdf"></button>
+        <button data-act="xlsx" data-i18n="aXlsx"></button>
+        <button data-act="html" data-i18n="aHtml"></button>
+        <button data-act="xml" data-i18n="aXml"></button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="btn primary" data-i18n="mSend"></button>
+      <div class="menu-pop">
+        <button data-act="telegram" data-i18n="aTelegram"></button>
+        <button data-act="line" data-i18n="aLine"></button>
+        <button data-act="share" data-i18n="aShare"></button>
+      </div>
+    </div>
+    <button class="btn icon" id="btnLang" title="TH/EN">TH</button>
+    <button class="btn icon" id="btnEra" title="พ.ศ./ค.ศ.">พ.ศ.</button>
+    <button class="btn icon" id="btnDark" title="Dark mode">◐</button>
+  </div>
+</header>
+
+<main>
+  <!-- GANTT -->
+  <section id="tab-gantt" class="tab active">
+    <div class="toolbar">
+      <button class="btn" data-act="addTask" data-i18n="tAdd"></button>
+      <button class="btn" data-act="addMs" data-i18n="tMs"></button>
+      <button class="btn" data-act="outdent" title="Shift+Tab">⇤</button>
+      <button class="btn" data-act="indent" title="Tab">⇥</button>
+      <button class="btn" data-act="up">↑</button>
+      <button class="btn" data-act="down">↓</button>
+      <button class="btn danger" data-act="del" data-i18n="tDel"></button>
+      <span class="sep"></span>
+      <button class="btn" data-act="undo" title="Ctrl+Z">↶</button>
+      <button class="btn" data-act="redo" title="Ctrl+Y">↷</button>
+      <span class="sep"></span>
+      <button class="btn" data-act="baseline" data-i18n="tBaseline"></button>
+      <button class="btn" data-act="snapshot" data-i18n="tSnapshot"></button>
+      <span class="sep"></span>
+      <label class="lbl"><span data-i18n="tZoom"></span>
+        <select id="zoom"><option value="day"></option><option value="week"></option><option value="month"></option></select></label>
+      <label class="lbl"><input type="checkbox" id="critOnly"> <span data-i18n="tCritOnly"></span></label>
+      <span class="grow"></span>
+      <span class="kpi-mini" id="kpiMini"></span>
+    </div>
+    <div class="gwrap" id="gwrap">
+      <div class="ghead"><div class="gleft" id="gridHead"></div><svg id="tlHead"></svg></div>
+      <div class="gbody"><div class="gleft" id="gridBody"></div><svg id="tlBody"></svg></div>
+    </div>
+    <div class="dropzone" id="dropzone"><div data-i18n="dropHint"></div></div>
+  </section>
+
+  <!-- MASTER -->
+  <section id="tab-master" class="tab">
+    <div class="toolbar">
+      <label class="lbl"><span data-i18n="mPeriod"></span>
+        <select id="period"><option value="week"></option><option value="month"></option></select></label>
+      <span class="grow"></span>
+      <span class="kpi-mini" id="kpiMini2"></span>
+    </div>
+    <div class="master">
+      <div class="kpis" id="kpis"></div>
+      <div class="card"><h3 data-i18n="hSCurve"></h3><div id="chartS"></div></div>
+      <div class="card"><h3 data-i18n="hTable"></h3><div class="tscroll" id="masterTable"></div></div>
+    </div>
+  </section>
+
+  <!-- FINANCE -->
+  <section id="tab-finance" class="tab">
+    <div class="finance">
+      <div class="card">
+        <h3 data-i18n="hContract"></h3>
+        <div class="form-grid" id="finForm"></div>
+      </div>
+      <div class="card">
+        <h3><span data-i18n="hVO"></span> <button class="btn sm" data-act="addVO">+</button></h3>
+        <div class="tscroll" id="voTable"></div>
+      </div>
+      <div class="card wide">
+        <h3><span data-i18n="hIPC"></span> <button class="btn sm" data-act="addIPC">+</button></h3>
+        <div class="tscroll" id="ipcTable"></div>
+      </div>
+      <div class="card wide">
+        <h3 data-i18n="hForecast"></h3>
+        <div class="tscroll" id="fcTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab">
+    <div class="finance">
+      <div class="card"><h3 data-i18n="hProject"></h3><div class="form-grid" id="setForm"></div></div>
+      <div class="card"><h3 data-i18n="hCalendar"></h3><div class="form-grid" id="calForm"></div></div>
+      <div class="card"><h3>Telegram</h3><div class="form-grid" id="tgForm"></div><p class="hint" data-i18n="tgHint"></p></div>
+      <div class="card"><h3 data-i18n="hAbout"></h3><p class="hint" id="about"></p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="status">
+  <span id="stSave"></span>
+  <span id="stEngine"></span>
+  <span class="grow"></span>
+  <span id="stOffline"></span>
+</footer>
+
+<input type="file" id="fileOpen" accept=".json,.gcpm" hidden>
+<input type="file" id="fileImport" accept=".xml,.mpp,.xlsx,.xls,.csv" hidden>
+<div id="toast"></div>
+<div id="modal" class="modal"><div class="modal-box"><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></div></div>
+<div id="print"></div>
+
+<script src="lib/xlsx.full.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

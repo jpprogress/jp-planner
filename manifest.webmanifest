@@ -1,0 +1,21 @@
+{
+  "name": "JP Planner – Gantt + CPM",
+  "short_name": "JP Planner",
+  "description": "วางแผนงานติดตั้งระบบอัตโนมัติและระบบคอนโทรล Gantt + CPM ทำงานในเครื่อง 100%",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#f4f6f9",
+  "theme_color": "#1f4e79",
+  "lang": "th",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ],
+  "file_handlers": [
+    {"action": "./index.html", "accept": {"application/json": [".json"], "application/xml": [".xml"]}}
+  ]
+}

@@ -40,8 +40,12 @@ const I18N = {
     report: 'รายงานความก้าวหน้าโครงการ', ipcTitle: 'ใบเบิกเงินค่างานงวด (Interim Payment Certificate)', sign1: 'ผู้รับจ้าง', sign2: 'ผู้ตรวจสอบ / ผู้ควบคุมงาน', sign3: 'ผู้ว่าจ้าง',
     statusAt: 'ข้อมูล ณ วันที่', gantt: 'แผนงาน Gantt Chart', critical: 'งานวิกฤต', planned: 'แผน', baseline: 'Baseline', actual: 'ผลงานจริง', manpower: 'แรงงาน (คน)',
     days: 'วัน', ahead: 'เร็วกว่าแผน', behind: 'ล่าช้ากว่าแผน', ontrack: 'ตามแผน', people: 'คน', baht: 'บาท', projStart: 'เริ่มโครงการ', projEnd: 'สิ้นสุด',
-    summary: 'สรุปโครงการ', aboutText: 'JP Planner ทำงานในเบราว์เซอร์ทั้งหมด: คำนวณ CPM ด้วย WebAssembly, อ่าน/เขียน Excel ด้วย SheetJS, บันทึกอัตโนมัติไว้ในเครื่อง (localStorage) และติดตั้งเป็นแอป (PWA) ใช้งานออฟไลน์ได้ ไม่มีการส่งไฟล์ขึ้นเซิร์ฟเวอร์ ยกเว้นเมื่อคุณกดส่ง Telegram/LINE เอง\n\nคีย์ลัด: Ctrl+S บันทึกไฟล์ · Ctrl+Z/Ctrl+Y ย้อน/ทำซ้ำ · Insert เพิ่มงาน · Ctrl+Delete ลบงาน · Alt+→/← เลื่อนระดับ · Enter/↑/↓ เลื่อนแถว · ลากแท่งเพื่อย้าย ลากขอบขวาเพื่อปรับระยะเวลา',
+    summary: 'สรุปโครงการ', aboutText: 'JP Planner ทำงานในเบราว์เซอร์ทั้งหมด: คำนวณ CPM ด้วย WebAssembly, อ่าน/เขียน Excel ด้วย SheetJS, บันทึกอัตโนมัติไว้ในเครื่อง (localStorage) และติดตั้งเป็นแอป (PWA) ใช้งานออฟไลน์ได้ และส่งไฟล์ขึ้นเซิร์ฟเวอร์ (Google Drive ของบริษัท)\n\nคีย์ลัด: Ctrl+S บันทึกไฟล์ · Ctrl+Z/Ctrl+Y ย้อน/ทำซ้ำ · Insert เพิ่มงาน · Ctrl+Delete ลบงาน · Alt+→/← เลื่อนระดับ · Enter/↑/↓ เลื่อนแถว · ลากแท่งเพื่อย้าย ลากขอบขวาเพื่อปรับระยะเวลา',
     installApp: 'ติดตั้งเป็นแอป',
+    aGdSave: 'บันทึกขึ้น Google Drive', aGdOpen: 'เปิดจาก Google Drive', aGdReport: 'ส่งรายงาน (Excel + Dashboard) ขึ้น Google Drive',
+    gdClient: 'Google OAuth Client ID', gdKey: 'Google API Key (สำหรับเลือกไฟล์)', gdFolder: 'โฟลเดอร์ปลายทาง (ลิงก์หรือ ID)', gdLink: 'ไฟล์โครงการบน Drive', gdNone: '— ยังไม่เคยบันทึก —',
+    gdHint: 'ใส่ Client ID และ API Key ที่ได้จาก Google Cloud Console (ผู้ดูแลตั้งครั้งเดียวในโค้ด หรือแต่ละคนใส่เองที่นี่) · ไฟล์จะถูกอัปโหลดตรงจากเบราว์เซอร์ไปยัง Google Drive ของบัญชีที่ล็อกอิน · โปรแกรมเข้าถึงเฉพาะไฟล์ที่สร้างหรือเลือกเปิดผ่านโปรแกรมเท่านั้น',
+    gdNeed: 'ยังไม่ได้ตั้งค่า Google Client ID (แท็บตั้งค่า → Google Drive)', gdSaved: 'บันทึกขึ้น Google Drive แล้ว', gdOpened: 'เปิดจาก Google Drive แล้ว', gdFail: 'Google Drive ผิดพลาด', gdOffline: 'ต้องต่ออินเทอร์เน็ตเพื่อใช้ Google Drive', gdReportOk: 'อัปโหลดรายงานขึ้น Google Drive แล้ว', gdOpenLink: 'เปิดใน Drive', gdTest: 'ทดสอบเชื่อมต่อ', gdTestOk: 'เชื่อมต่อ Google Drive สำเร็จ',
   },
   en: {
     tabGantt: 'Gantt Plan', tabMaster: 'Master Schedule', tabFinance: 'Finance / IPC', tabSettings: 'Settings',
@@ -80,8 +84,12 @@ const I18N = {
     report: 'Project Progress Report', ipcTitle: 'Interim Payment Certificate', sign1: 'Contractor', sign2: 'Engineer / Inspector', sign3: 'Employer',
     statusAt: 'Status as of', gantt: 'Gantt Chart', critical: 'Critical', planned: 'Plan', baseline: 'Baseline', actual: 'Actual', manpower: 'Manpower (crew)',
     days: 'days', ahead: 'ahead', behind: 'behind', ontrack: 'on track', people: 'crew', baht: 'THB', projStart: 'Start', projEnd: 'Finish',
-    summary: 'Project summary', aboutText: 'JP Planner runs entirely in your browser: CPM in WebAssembly, Excel via SheetJS, auto-save to local storage, installable PWA with offline use. Nothing is uploaded except when you press Send to Telegram/LINE.\n\nShortcuts: Ctrl+S save · Ctrl+Z/Ctrl+Y undo/redo · Insert add task · Ctrl+Delete delete · Alt+→/← indent/outdent · Enter/↑/↓ move rows · drag bars to move, drag right edge to resize',
+    summary: 'Project summary', aboutText: 'JP Planner runs entirely in your browser: CPM in WebAssembly, Excel via SheetJS, auto-save to local storage, installable PWA with offline use, and upload of files to the server (company Google Drive).\n\nShortcuts: Ctrl+S save · Ctrl+Z/Ctrl+Y undo/redo · Insert add task · Ctrl+Delete delete · Alt+→/← indent/outdent · Enter/↑/↓ move rows · drag bars to move, drag right edge to resize',
     installApp: 'Install app',
+    aGdSave: 'Save to Google Drive', aGdOpen: 'Open from Google Drive', aGdReport: 'Upload report (Excel + Dashboard) to Google Drive',
+    gdClient: 'Google OAuth Client ID', gdKey: 'Google API key (file picker)', gdFolder: 'Target folder (link or ID)', gdLink: 'Project file on Drive', gdNone: '— not saved yet —',
+    gdHint: 'Enter the Client ID and API key from Google Cloud Console (set once in code by the admin, or per user here). Files upload straight from your browser to the signed-in Google Drive. The app can only reach files it created or that you pick.',
+    gdNeed: 'Google Client ID not set (Settings → Google Drive)', gdSaved: 'Saved to Google Drive', gdOpened: 'Opened from Google Drive', gdFail: 'Google Drive error', gdOffline: 'Internet connection required for Google Drive', gdReportOk: 'Report uploaded to Google Drive', gdOpenLink: 'Open in Drive', gdTest: 'Test connection', gdTestOk: 'Connected to Google Drive',
   }
 };
 const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -157,6 +165,7 @@ function blankProject() {
     fin: { contract: 0, adv: 0, ret: 5, retCap: 0, vat: 7, wht: 3, vatBase: 0, costRatio: 80, client: '', contractor: '', contractNo: '' },
     vo: [], ipc: [],
     tg: { token: '', chat: '', files: true },
+    gd: { fileId: '', link: '', folder: '' },
   };
 }
 
@@ -228,7 +237,7 @@ function undo() { if (!undoStack.length) return; redoStack.push(JSON.stringify(P
 function redo() { if (!redoStack.length) return; undoStack.push(JSON.stringify(P)); P = JSON.parse(redoStack.pop()); compute(); renderAll(); autosave(); }
 function normalize(p) {
   const b = blankProject();
-  p = Object.assign(b, p); p.cal = Object.assign(b.cal, p.cal || {}); p.fin = Object.assign(blankProject().fin, p.fin || {}); p.tg = Object.assign(blankProject().tg, p.tg || {});
+  p = Object.assign(b, p); p.cal = Object.assign(b.cal, p.cal || {}); p.fin = Object.assign(blankProject().fin, p.fin || {}); p.tg = Object.assign(blankProject().tg, p.tg || {}); p.gd = Object.assign(blankProject().gd, p.gd || {});
   p.tasks = (p.tasks || []).map((t, i) => Object.assign({ id: i + 1, name: '', level: 0, dur: 1, preds: '', cost: 0, mp: 0, pct: 0, cstart: '' }, t));
   if (!p.tasks.length) p.tasks = b.tasks;
   return p;
@@ -647,8 +656,8 @@ function renderMaster() {
 }
 function field(label, key, obj, type = 'text', extra = '') {
   const v = obj[key] ?? '';
-  if (type === 'check') return `<label>${label}</label><div><input type="checkbox" data-o="${obj === P ? 'P' : obj === P.fin ? 'fin' : obj === P.cal ? 'cal' : 'tg'}" data-k="${key}" ${v ? 'checked' : ''}></div>`;
-  return `<label>${label}</label><input type="${type}" data-o="${obj === P ? 'P' : obj === P.fin ? 'fin' : obj === P.cal ? 'cal' : 'tg'}" data-k="${key}" value="${esc(v)}" ${extra}>`;
+  if (type === 'check') return `<label>${label}</label><div><input type="checkbox" data-o="${obj === P ? 'P' : obj === P.fin ? 'fin' : obj === P.cal ? 'cal' : obj === P.gd ? 'gd' : 'tg'}" data-k="${key}" ${v ? 'checked' : ''}></div>`;
+  return `<label>${label}</label><input type="${type}" data-o="${obj === P ? 'P' : obj === P.fin ? 'fin' : obj === P.cal ? 'cal' : obj === P.gd ? 'gd' : 'tg'}" data-k="${key}" value="${esc(v)}" ${extra}>`;
 }
 function renderFinance() {
   if (UI.tab !== 'finance') return;
@@ -694,6 +703,11 @@ function renderSettings() {
      <span></span><div><button class="btn" data-act="thHol">${T('sThHol')}</button></div>`;
   $('#tgForm').innerHTML = field(T('tgToken'), 'token', P.tg, 'password', 'autocomplete="off"') + field(T('tgChat'), 'chat', P.tg) + field(T('tgFiles'), 'files', P.tg, 'check') +
     `<span></span><div><button class="btn" data-act="tgTest">${T('tgTest')}</button></div>`;
+  const gc = gdConf();
+  $('#gdForm').innerHTML = `<label>${T('gdClient')}</label><input type="text" id="gdClient" value="${esc(gc.client)}" placeholder="xxxx.apps.googleusercontent.com">
+    <label>${T('gdKey')}</label><input type="text" id="gdKey" value="${esc(gc.key)}" placeholder="AIza...">` + field(T('gdFolder'), 'folder', P.gd) +
+    `<label>${T('gdLink')}</label><div>${P.gd.link ? `<a href="${esc(P.gd.link)}" target="_blank" rel="noopener">${T('gdOpenLink')}</a>` : T('gdNone')}</div>
+    <span></span><div><button class="btn" data-act="gdTest">${T('gdTest')}</button></div>`;
   $('#about').innerHTML = esc(T('aboutText')).replace(/\n/g, '<br>') + `<br><br><button class="btn" id="btnInstall" ${deferredInstall ? '' : 'disabled'}>${T('installApp')}</button>`;
 }
 function applyI18n() {
@@ -1071,6 +1085,92 @@ async function saveFile() {
   download(name, data, 'application/json');
 }
 
+/* ============================ Google Drive ============================ */
+// Admin: put the company's OAuth Client ID / API key here so the team needs no setup.
+const GD_DEFAULT = { client: '', key: '' };
+const GD_STORE = 'jpplanner.gdrive.v1';
+const GD_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+let gdToken = null, gdTokenExp = 0;
+function gdConf() { let c = {}; try { c = JSON.parse(localStorage.getItem(GD_STORE) || '{}'); } catch (e) { } return { client: c.client || GD_DEFAULT.client, key: c.key || GD_DEFAULT.key }; }
+const loaded = {};
+function loadScript(src) { return loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = () => { delete loaded[src]; rej(new Error('Cannot load ' + src)); }; document.head.appendChild(s); })); }
+async function gdAuth() {
+  if (!navigator.onLine) throw new Error(T('gdOffline'));
+  const c = gdConf(); if (!c.client) { switchTab('settings'); throw new Error(T('gdNeed')); }
+  if (gdToken && Date.now() < gdTokenExp - 60000) return gdToken;
+  await loadScript('https://accounts.google.com/gsi/client');
+  return new Promise((res, rej) => {
+    const tc = google.accounts.oauth2.initTokenClient({ client_id: c.client, scope: GD_SCOPE,
+      callback: r => { if (r.error) return rej(new Error(r.error_description || r.error)); gdToken = r.access_token; gdTokenExp = Date.now() + (r.expires_in || 3600) * 1000; res(gdToken); },
+      error_callback: e => rej(new Error(e.message || e.type || 'auth')) });
+    tc.requestAccessToken({ prompt: '' });
+  });
+}
+async function gdFetch(url, opt = {}) {
+  const tok = await gdAuth();
+  const r = await fetch(url, { ...opt, headers: { ...(opt.headers || {}), Authorization: 'Bearer ' + tok } });
+  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m = j.error?.message || m; } catch (e) { } if (r.status === 401) gdToken = null; throw new Error(m); }
+  return r;
+}
+const gdFolderId = () => { const f = (P.gd.folder || '').trim(); const m = f.match(/folders\/([\w-]+)/) || f.match(/[?&]id=([\w-]+)/); return m ? m[1] : f; };
+async function gdUpload(name, blob, mime, fileId) {
+  const meta = fileId ? { name } : { name, mimeType: mime, ...(gdFolderId() ? { parents: [gdFolderId()] } : {}) };
+  const fd = new FormData(); fd.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' })); fd.append('file', blob, name);
+  const url = fileId ? `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=multipart&supportsAllDrives=true&fields=id,webViewLink`
+                     : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,webViewLink`;
+  return (await gdFetch(url, { method: fileId ? 'PATCH' : 'POST', body: fd })).json();
+}
+const gdErr = e => { console.error(e); modal(`<h3>${T('gdFail')}</h3><p>${esc(e.message || e)}</p>`); };
+async function gdSaveProject() {
+  try {
+    toast('☁ …', 1500);
+    const blob = new Blob([JSON.stringify(P, null, 1)], { type: 'application/json' }); const name = safeName(P.name) + '.json';
+    let r; try { r = await gdUpload(name, blob, 'application/json', P.gd.fileId || null); }
+    catch (e) { if (P.gd.fileId && /not ?found|404|permission/i.test(e.message)) r = await gdUpload(name, blob, 'application/json', null); else throw e; }
+    P.gd.fileId = r.id; P.gd.link = r.webViewLink || ''; saveLocal(); renderSettings(); toast('✅ ' + T('gdSaved'), 3500);
+  } catch (e) { gdErr(e); }
+}
+async function gdUploadReport() {
+  try {
+    const stamp = isoOf(dn(P.status)); const base = `${safeName(P.name)} - ${stamp}`;
+    await gdUpload(base + '.xlsx', exportXLSX(true), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    const r = await gdUpload(base + ' - dashboard.html', dashboardBlob(), 'text/html');
+    toast('✅ ' + T('gdReportOk'), 3500); if (r.webViewLink) console.log(r.webViewLink);
+  } catch (e) { gdErr(e); }
+}
+async function gdTestConn() { try { await gdFetch('https://www.googleapis.com/drive/v3/about?fields=user(displayName)'); toast('✅ ' + T('gdTestOk')); } catch (e) { gdErr(e); } }
+async function gdOpenProject() {
+  try {
+    const tok = await gdAuth(); const c = gdConf();
+    if (!c.key) { // no picker: list project files this app created
+      const q = encodeURIComponent("mimeType='application/json' and trashed=false");
+      const j = await (await gdFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&orderBy=modifiedTime desc&pageSize=50&fields=files(id,name,modifiedTime)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+      if (!j.files?.length) { modal(`<p>${T('gdNone')}</p>`); return; }
+      const id = await modal(`<h3>${T('aGdOpen')}</h3>` + j.files.map(f => `<div><button class="btn" style="width:100%;text-align:left;margin:2px 0" onclick="document.getElementById('modal').classList.remove('on');gdLoad('${esc(f.id)}')">${esc(f.name)} · ${fmtD(dn(f.modifiedTime.slice(0, 10)))}</button></div>`).join(''), [{ label: T('close'), value: null }]);
+      return;
+    }
+    await loadScript('https://apis.google.com/js/api.js'); await new Promise(r => gapi.load('picker', r));
+    const view = new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes('application/json').setIncludeFolders(true).setOwnedByMe(false);
+    const own = new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes('application/json').setOwnedByMe(true);
+    const appId = (c.client.match(/^(\d+)-/) || [])[1];
+    const pk = new google.picker.PickerBuilder().addView(own).addView(view).enableFeature(google.picker.Feature.SUPPORT_DRIVES)
+      .setOAuthToken(tok).setDeveloperKey(c.key).setLocale(UI.lang).setTitle(T('aGdOpen'))
+      .setCallback(d => { if (d.action === google.picker.Action.PICKED) gdLoad(d.docs[0].id); });
+    if (appId) pk.setAppId(appId);
+    pk.build().setVisible(true);
+  } catch (e) { gdErr(e); }
+}
+async function gdLoad(id) {
+  try {
+    const meta = await (await gdFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=id,name,webViewLink,capabilities(canEdit)&supportsAllDrives=true`)).json();
+    const txt = await (await gdFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media&supportsAllDrives=true`)).text();
+    const p = normalize(JSON.parse(txt)); snapshotUndo(); P = p;
+    P.gd.fileId = meta.capabilities?.canEdit ? meta.id : ''; P.gd.link = meta.webViewLink || '';
+    sel = 0; compute(); renderAll(); autosave(); toast('✅ ' + T('gdOpened') + ': ' + meta.name, 3500);
+  } catch (e) { gdErr(e); }
+}
+window.gdLoad = gdLoad;
+
 /* ============================ Thai holidays ============================ */
 function thaiHolidays(y) {
   // fixed-date public holidays (lunar holidays vary each year — add manually)
@@ -1089,6 +1189,7 @@ const ACTIONS = {
   sample: async () => { if (await confirmBox(T('confirmSample'))) { snapshotUndo(); sampleProject(); sel = 0; compute(); renderAll(); autosave(); } },
   open: () => $('#fileOpen').click(), save: saveFile, import: () => $('#fileImport').click(),
   pdf: printReport, xlsx: () => exportXLSX(), html: () => download(safeName(P.name) + '-dashboard.html', dashboardBlob()), xml: exportMSPDI,
+  gdSave: () => gdSaveProject(), gdOpen: () => gdOpenProject(), gdReport: () => gdUploadReport(), gdTest: () => gdTestConn(),
   telegram: () => sendTelegram(false), tgTest: () => sendTelegram(true), line: sendLine, share: () => shareFile(false),
   addTask: () => insertTask(false), addMs: () => insertTask(true), del: deleteTask, indent: () => indent(1), outdent: () => indent(-1), up: () => move(-1), down: () => move(1),
   undo, redo,
@@ -1126,7 +1227,7 @@ function bind() {
   const formChange = e => {
     const el = e.target;
     if (el.dataset.o) {
-      const obj = { P, fin: P.fin, cal: P.cal, tg: P.tg }[el.dataset.o]; const key = el.dataset.k;
+      const obj = { P, fin: P.fin, cal: P.cal, tg: P.tg, gd: P.gd }[el.dataset.o]; const key = el.dataset.k;
       commit(() => {
         if (el.type === 'checkbox') obj[key] = el.checked;
         else if (el.dataset.date) { const d = parseD(el.value); if (d != null) obj[key] = isoOf(d); }
@@ -1135,6 +1236,7 @@ function bind() {
       });
     } else if (el.dataset.vo != null) { const r = P.vo[+el.dataset.vo], key = el.dataset.k; commit(() => r[key] = el.type === 'checkbox' ? el.checked : key === 'amount' ? num(el.value) : el.value); }
     else if (el.dataset.ipc != null) { const r = P.ipc[+el.dataset.ipc], key = el.dataset.k; commit(() => { if (key === 'date') { const d = parseD(el.value); if (d != null) r.date = isoOf(d); } else r[key] = key === 'pct' ? clamp(num(el.value), 0, 100) : el.value; }); }
+    else if (el.id === 'gdClient' || el.id === 'gdKey') { const c = gdConf(); c[el.id === 'gdClient' ? 'client' : 'key'] = el.value.trim(); localStorage.setItem(GD_STORE, JSON.stringify(c)); gdToken = null; }
     else if (el.id === 'holidays') { commit(() => P.cal.holidays = el.value.split(/[,\n;]+/).map(s => parseD(s)).filter(x => x != null).map(isoOf).sort()); }
   };
   ['#tab-finance', '#tab-settings'].forEach(s => $(s).addEventListener('change', formChange));
